@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176b3a">
+  <meta name="description" content="Identify plant pests and explore practical prevention and control advice with PestAlert AI.">
+  <title>PestAlert AI | Protect Your Plants</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="#home"><span class="brand-mark">✿</span> PestAlert <span>AI</span></a>
+      <div class="nav-links">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#how-it-works">How It Works</a>
+      </div>
+      <a class="nav-cta" href="#analyzer">Analyze a plant <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> SMARTER PLANT CARE STARTS HERE</div>
+        <h1>Protect your plants<br>with <span>AI-powered</span><br>pest insights.</h1>
+        <p class="hero-description">A clearer picture of plant health. Upload a photo to identify visible pests, understand possible damage, and discover practical ways to protect your crops.</p>
+        <a class="primary-button hero-button" href="#analyzer">Analyze a pest image <span>→</span></a>
+        <div class="hero-note"><span>✓</span> Simple, fast and accessible plant guidance</div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a healthy growing plant">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="plant-illustration">
+          <div class="stem"></div><div class="leaf leaf-a"></div><div class="leaf leaf-b"></div>
+          <div class="leaf leaf-c"></div><div class="leaf leaf-d"></div><div class="leaf leaf-e"></div>
+          <div class="soil"></div><div class="pot"></div>
+        </div>
+        <div class="floating-tag tag-top"><span>✦</span> Plant health, made simpler</div>
+        <div class="floating-tag tag-bottom"><span class="mini-check">✓</span> Grow with confidence</div>
+      </div>
+    </section>
+
+    <section class="analyzer-section" id="analyzer">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">AI PEST CHECK</div>
+          <h2>Let's take a closer look.</h2>
+          <p>Upload a clear photo of the pest or affected plant to get started.</p>
+        </div>
+        <div class="analyzer-card">
+          <div class="upload-column">
+            <div class="upload-area" id="dropZone" tabindex="0" role="button" aria-label="Choose or drop an image">
+              <div class="upload-icon">↑</div>
+              <h3>Drop your image here</h3>
+              <p>or browse files from your device</p>
+              <button class="outline-button" id="browseButton" type="button">Browse image</button>
+              <span class="file-hint">JPG, JPEG, PNG or WEBP · Max 8 MB</span>
+              <input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden>
+            </div>
+            <div class="camera-row">
+              <span>Prefer to take a photo?</span>
+              <button class="text-button" id="cameraButton" type="button">◎ Open camera</button>
+            </div>
+            <div class="preview-panel hidden" id="previewPanel">
+              <div class="preview-top"><strong>Image preview</strong><button class="remove-button" id="removeButton" type="button">Remove image ×</button></div>
+              <img id="imagePreview" alt="Selected plant or pest preview">
+              <p id="fileName" class="file-name"></p>
+            </div>
+            <button class="primary-button analyze-button" id="analyzeButton" type="button" disabled>Analyze pest <span>→</span></button>
+            <p class="privacy-note">Your image is sent securely to the backend for analysis and is not saved by this app.</p>
+          </div>
+          <aside class="upload-aside">
+            <div class="aside-icon">⌁</div>
+            <h3>Tips for a better result</h3>
+            <ul>
+              <li>Use a clear, well-lit photo.</li>
+              <li>Move closer so the pest or damaged area is visible.</li>
+              <li>Keep the subject in focus and avoid heavy filters.</li>
+              <li>Include the affected leaf or plant when possible.</li>
+            </ul>
+            <div class="aside-tip"><strong>Good to know</strong><p>AI identification is a helpful first step. Always verify important crop-treatment decisions with a local agricultural expert.</p></div>
+          </aside>
+        </div>
+
+        <div class="loading-state hidden" id="loadingState" aria-live="polite">
+          <div class="loader"></div><h3>Examining your image...</h3>
+          <p>Gemini AI is checking visible details and preparing recommendations.</p>
+        </div>
+        <div class="error-message hidden" id="errorMessage" role="alert"></div>
+        <section class="results hidden" id="resultsSection" aria-live="polite">
+          <div class="results-heading"><div><div class="eyebrow">YOUR ANALYSIS</div><h2>Plant health report</h2></div><span class="report-label">AI-generated report</span></div>
+          <div class="result-overview">
+            <div class="result-image-wrap"><img id="resultImage" alt="Analyzed image"></div>
+            <div class="identity-card">
+              <div class="identity-top"><span class="eyebrow">PEST IDENTIFICATION</span><span id="riskBadge" class="risk-badge low">LOW RISK</span></div>
+              <h3 id="pestName">—</h3><p class="scientific" id="scientificName"></p>
+              <p id="pestDescription"></p>
+              <div class="confidence-line"><strong>Identification confidence:</strong> <span id="confidence"></span></div>
+              <div class="risk-explanation" id="riskExplanation"></div>
+            </div>
+          </div>
+          <div class="result-grid">
+            <article class="result-card"><div class="card-icon">⌁</div><h3>Damage & possible disease</h3><p id="damage"></p><h4>Common symptoms</h4><ul id="symptoms"></ul><h4>Potentially affected parts</h4><ul id="affectedParts"></ul></article>
+            <article class="result-card"><div class="card-icon">✳</div><h3>Preventive precautions</h3><ul id="precautions"></ul></article>
+            <article class="result-card"><div class="card-icon">♧</div><h3>Natural & organic control</h3><ul id="organicControl"></ul></article>
+            <article class="result-card"><div class="card-icon">▤</div><h3>Agricultural control</h3><ul id="agriculturalControl"></ul></article>
+            <article class="result-card chemical-card"><div class="card-icon">⚠</div><h3>Chemical options & safety</h3><ul id="chemicalControl"></ul><p class="safety-note">Only use products registered for your crop and location. Follow the product label, protective-equipment requirements and pre-harvest interval. Ask a local agricultural expert before treatment.</p></article>
+            <article class="result-card"><div class="card-icon">◉</div><h3>What the image shows</h3><ul id="observations"></ul></article>
+          </div>
+          <p class="disclaimer" id="disclaimer"></p>
+          <button class="primary-button another-button" id="anotherButton" type="button">Analyze another image <span>↻</span></button>
+        </section>
+      </div>
+    </section>
+
+    <section class="info-section container" id="about">
+      <div class="info-icon">✿</div><div><div class="eyebrow">ABOUT PESTALERT AI</div><h2>More informed care for healthier plants.</h2><p>PestAlert AI uses image understanding to help users recognize visible pest clues and learn about possible plant damage. It turns a photo into clear, practical next steps—without replacing expert diagnosis.</p></div>
+    </section>
+    <section class="steps-section" id="how-it-works">
+      <div class="container"><div class="section-heading"><div class="eyebrow">HOW IT WORKS</div><h2>Three simple steps.</h2><p>From a quick photo to useful plant-care guidance.</p></div>
+        <div class="steps-grid">
+          <article class="step-card"><span>01</span><div class="step-icon">▧</div><h3>Upload a photo</h3><p>Choose an image from your device or take a photo with your camera.</p></article>
+          <article class="step-card"><span>02</span><div class="step-icon">✧</div><h3>AI checks the image</h3><p>Gemini reviews visible clues and prepares a preliminary pest assessment.</p></article>
+          <article class="step-card"><span>03</span><div class="step-icon">♡</div><h3>Explore recommendations</h3><p>Review possible damage, prevention tips and responsible control options.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-mark">✿</span> PestAlert <span>AI</span></a><p>Helping you take a closer look at plant health.</p><span>© 2026 PestAlert AI</span></div></footer>
+
+  <div class="camera-modal hidden" id="cameraModal" role="dialog" aria-modal="true" aria-labelledby="cameraTitle">
+    <div class="camera-dialog"><div class="camera-header"><h3 id="cameraTitle">Take a plant photo</h3><button id="closeCamera" type="button" aria-label="Close camera">×</button></div>
+      <video id="cameraVideo" autoplay playsinline></video><p id="cameraMessage">Position the pest or affected plant in the frame.</p>
+      <button class="primary-button" id="captureButton" type="button">Capture photo</button>
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
